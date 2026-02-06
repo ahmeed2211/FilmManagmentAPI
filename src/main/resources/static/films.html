@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Film Manager</title>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600&display=swap">
+    <style>
+        body {
+            font-family: 'Montserrat', Arial, sans-serif;
+            margin: 0;
+            padding: 20px;
+            background-color: #f8f9fa;
+            color: #333;
+        }
+
+        h1 {
+            text-align: center;
+            color: #2c3e50;
+            margin-bottom: 30px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background-color: white;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            padding: 20px;
+        }
+
+        table {
+            border-collapse: collapse;
+            width: 100%;
+            margin: 0 auto;
+        }
+
+        th, td {
+            padding: 12px 15px;
+            text-align: left;
+            border-bottom: 1px solid #e0e0e0;
+        }
+
+        th {
+            background-color: #2c3e50;
+            color: white;
+            font-weight: 500;
+            text-transform: uppercase;
+            font-size: 0.9em;
+            letter-spacing: 0.5px;
+        }
+
+        tr:hover {
+            background-color: #f5f5f5;
+        }
+
+        .film-poster {
+            width: 150px;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 4px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .no-image {
+            width: 150px;
+            height: 200px;
+            background-color: #eee;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #777;
+            border-radius: 4px;
+        }
+
+        .rating {
+            font-weight: 600;
+            color: #e74c3c;
+        }
+
+        .loading {
+            text-align: center;
+            padding: 20px;
+            font-style: italic;
+            color: #7f8c8d;
+        }
+
+        .error {
+            text-align: center;
+            padding: 20px;
+            color: #e74c3c;
+            font-weight: 500;
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <h1>Film Manager</h1>
+    <table id="filmsTable">
+        <thead>
+        <tr>
+            <th style="width: 160px;">Image</th>
+            <th>Nom</th>
+            <th>Genre</th>
+            <th>Realisateur</th>
+            <th>Description</th>
+            <th>Date de Realisation</th>
+            <th>Rating</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr>
+            <td colspan="7" class="loading">Loading films...</td>
+        </tr>
+        </tbody>
+    </table>
+</div>
+
+<script>
+    fetch("http://localhost:8080/films")
+        .then(response => {
+            if (!response.ok) {
+                throw new Error('Network response was not ok');
+            }
+            return response.json();
+        })
+        .then(data => {
+            const table = document.getElementById("filmsTable").getElementsByTagName('tbody')[0];
+            table.innerHTML = '';
+
+            data.forEach(film => {
+                let row = table.insertRow();
+                row.innerHTML = `
+                    <td>${film.imageUrl ?
+                    `<img src="${film.imageUrl}" alt="${film.name}" class="film-poster" onerror="this.onerror=null;this.parentElement.innerHTML='<div class=\\'no-image\\'>No Image</div>'"/>` :
+                    '<div class="no-image">No Image</div>'}</td>
+                    <td><strong>${film.name}</strong></td>
+                    <td>${film.genre}</td>
+                    <td>${film.realisateur}</td>
+                    <td>${film.description}</td>
+                    <td>${new Date(film.date).toLocaleDateString()}</td>
+                    <td class="rating">${film.rating}/10</td>
+                `;
+            });
+        })
+        .catch(error => {
+            const table = document.getElementById("filmsTable").getElementsByTagName('tbody')[0];
+            table.innerHTML = `
+                <tr>
+                    <td colspan="7" class="error">Failed to load films. Please try again later.</td>
+                </tr>
+            `;
+            console.error("Error fetching films:", error);
+        });
+</script>
+</body>
+</html>

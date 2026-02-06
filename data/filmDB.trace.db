@@ -1,0 +1,21 @@
+2025-05-01 20:05:26.203734+01:00 jdbc[3]: exception
+org.h2.jdbc.JdbcSQLDataException: Value too long for column "DESCRIPTION CHARACTER VARYING(255)": "U&'Amal est une jeune femme qui est tr\\00e8s triste parce qu\\2019elle a perdu qu... (397)"; SQL statement:
+insert into film (date,description,genre,image_url,name,rating,realisateur,id) values (?,?,?,?,?,?,?,default) [22001-232]
+2025-05-01 20:06:46.187182+01:00 jdbc[3]: exception
+org.h2.jdbc.JdbcSQLDataException: Value too long for column "DESCRIPTION CHARACTER VARYING(255)": "U&'Amal est une jeune femme qui est tr\\00e8s triste parce qu\\2019elle a perdu qu... (397)"; SQL statement:
+insert into film (date,description,genre,image_url,name,rating,realisateur,id) values (?,?,?,?,?,?,?,default) [22001-232]
+2025-05-01 20:06:55.954902+01:00 jdbc[3]: exception
+org.h2.jdbc.JdbcSQLDataException: Value too long for column "DESCRIPTION CHARACTER VARYING(255)": "U&'Amal est une jeune femme qui est tr\\00e8s triste parce qu\\2019elle a perdu qu... (397)"; SQL statement:
+insert into film (date,description,genre,image_url,name,rating,realisateur,id) values (?,?,?,?,?,?,?,default) [22001-232]
+2025-05-01 20:08:41.888742+01:00 jdbc[3]: exception
+org.h2.jdbc.JdbcSQLDataException: Value too long for column "DESCRIPTION CHARACTER VARYING(255)": "U&'Amal est une jeune femme qui est tr\\00e8s triste parce qu\\2019elle a perdu qu... (397)"; SQL statement:
+insert into film (date,description,genre,image_url,name,rating,realisateur,id) values (?,?,?,?,?,?,?,default) [22001-232]
+2025-05-01 20:08:43.724461+01:00 jdbc[3]: exception
+org.h2.jdbc.JdbcSQLDataException: Value too long for column "DESCRIPTION CHARACTER VARYING(255)": "U&'Amal est une jeune femme qui est tr\\00e8s triste parce qu\\2019elle a perdu qu... (397)"; SQL statement:
+insert into film (date,description,genre,image_url,name,rating,realisateur,id) values (?,?,?,?,?,?,?,default) [22001-232]
+2025-05-01 20:10:10.412448+01:00 jdbc[3]: exception
+org.h2.jdbc.JdbcSQLDataException: Value too long for column "DESCRIPTION CHARACTER VARYING(255)": "U&'Amal est une jeune femme qui est tr\\00e8s triste parce qu\\2019elle a perdu qu... (397)"; SQL statement:
+insert into film (date,description,genre,image_url,name,rating,realisateur,id) values (?,?,?,?,?,?,?,default) [22001-232]
+2025-05-01 20:10:35.603850+01:00 jdbc[3]: exception
+org.h2.jdbc.JdbcSQLDataException: Value too long for column "DESCRIPTION CHARACTER VARYING(255)": "U&'Amal est une jeune femme qui est tr\\00e8s triste parce qu\\2019elle a perdu qu... (303)"; SQL statement:
+insert into film (date,description,genre,image_url,name,rating,realisateur,id) values (?,?,?,?,?,?,?,default) [22001-232]
